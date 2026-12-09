@@ -38,4 +38,4 @@ build/
 
 # Temporary files
 temp/
-tmp/
+tmp/.dev-local/

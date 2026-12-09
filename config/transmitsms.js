@@ -1,6 +1,10 @@
 module.exports = {
     api: {
-        baseUrl: 'https://api.transmitsms.com',
+        // Development/load testing only: TRANSMITSMS_BASE_URL can point at a local stand-in that
+        // accepts sends without delivering them (tools/eloqua/kudosity-mock.js). Ignored in
+        // production so a stray variable can never redirect real customer sends.
+        baseUrl: (process.env.NODE_ENV !== 'production' && process.env.TRANSMITSMS_BASE_URL)
+            || 'https://api.transmitsms.com',
         timeout: 30000,
         headers: {
             'Content-Type': 'application/json'
